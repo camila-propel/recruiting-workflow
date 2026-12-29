@@ -80,6 +80,7 @@ class AshbyTests(unittest.TestCase):
                     mock.patch("urllib.request.urlopen", return_value=response) as urlopen:
                 ashby.call("job.list")
             self.assertIs(urlopen.call_args[0][0].has_header("Authorization"), expected)
+            self.assertIn("propel", urlopen.call_args[0][0].get_header("User-agent"))
 
 
 if __name__ == "__main__":
