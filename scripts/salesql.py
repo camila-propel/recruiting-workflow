@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Busca el mail personal de un candidato con la API de SalesQL. Solo usa la librería estándar.
 
-La clave se lee de la variable de entorno SALESQL_API_KEY. Nunca la escribas en un archivo ni en un chat.
+La clave va guardada como Network secret del entorno de Claude, que la agrega sola a cada pedido.
+Fuera de Claude se lee de la variable de entorno SALESQL_API_KEY. Nunca la escribas en un archivo ni en un chat.
 Cada persona encontrada consume 1 crédito. Ver los créditos que quedan no consume.
 """
 import argparse
@@ -21,16 +22,19 @@ class SalesQLError(Exception):
 
 def get(path, params=None):
     key = os.environ.get("SALESQL_API_KEY")
-    if not key:
-        raise SalesQLError("Falta la variable de entorno SALESQL_API_KEY.")
+    headers = {"Accept": "application/json"}
+    if key:
+        headers["Authorization"] = "Bearer " + key
     url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")
-    request = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         if error.code == 404:
             return None
+        if error.code in (401, 403):
+            raise SalesQLError(f"{path}: HTTP {error.code}. Revisá el Network secret de api-public.salesql.com y tu plan.")
         raise SalesQLError(f"{path}: HTTP {error.code} {error.read().decode(errors='replace')[:300]}")
 
 

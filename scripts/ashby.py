@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cliente mínimo de la API de Ashby para el workflow. Solo usa la librería estándar.
 
-La clave se lee de la variable de entorno ASHBY_API_KEY. Nunca la escribas en un archivo ni en un chat.
+La clave va guardada como Network secret del entorno de Claude, que la agrega sola a cada pedido.
+Fuera de Claude se lee de la variable de entorno ASHBY_API_KEY. Nunca la escribas en un archivo ni en un chat.
 Por seguridad, los comandos que cambian algo solo muestran lo que harían. Para ejecutarlos, agregá --apply.
 """
 import argparse
@@ -22,22 +23,21 @@ class AshbyError(Exception):
 
 def call(endpoint, body=None):
     key = os.environ.get("ASHBY_API_KEY")
-    if not key:
-        raise AshbyError("Falta la variable de entorno ASHBY_API_KEY.")
+    headers = {"Content-Type": "application/json", "Accept": "application/json; version=1"}
+    if key:
+        headers["Authorization"] = "Basic " + base64.b64encode((key + ":").encode()).decode()
     request = urllib.request.Request(
         BASE + endpoint,
         data=json.dumps(body or {}).encode(),
-        headers={
-            "Authorization": "Basic " + base64.b64encode((key + ":").encode()).decode(),
-            "Content-Type": "application/json",
-            "Accept": "application/json; version=1",
-        },
+        headers=headers,
         method="POST",
     )
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             data = json.load(response)
     except urllib.error.HTTPError as error:
+        if error.code in (401, 403):
+            raise AshbyError(f"{endpoint}: HTTP {error.code}. Revisá el Network secret de api.ashbyhq.com y los permisos de la clave.")
         raise AshbyError(f"{endpoint}: HTTP {error.code} {error.read().decode(errors='replace')[:500]}")
     # Ashby puede responder HTTP 200 con success: false.
     if not data.get("success"):
