@@ -1,6 +1,6 @@
 # Feedback de entrevista
 
-Va en la sección Feedback de Ashby, no en Notes. Creá un formulario con estos campos para cada tipo de rol.
+El agente 05 ya trae estos campos en su prompt. Va en la sección Feedback de Ashby, no en Notes. Creá un formulario con estos campos para cada tipo de rol.
 
 | Campo | Qué incluir |
 | --- | --- |

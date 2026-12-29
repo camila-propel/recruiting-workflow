@@ -1,6 +1,6 @@
 # Plantillas de mails
 
-Son una base. Cada agente las adapta a la persona, para que no suenen a robot.
+Son ejemplos para que veas el tono. Los textos que usa cada agente ya están dentro de su prompt: si querés cambiar uno, cambialo ahí.
 
 ## Recordatorio de la mañana
 
