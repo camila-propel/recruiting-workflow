@@ -3,6 +3,8 @@
 ## Privacidad
 
 - Cada persona conecta **sus propias cuentas**. No se comparten contraseñas ni claves.
+- Las claves de API van en variables de entorno. Nunca en el repo, en un prompt ni en un chat.
+- Si alguien comparte su calendario, se usan solo los datos de los candidatos que agendaron.
 - Los datos de clientes y candidatos viven en Ashby, Metaview y Gmail. Nunca en este repo.
 - Avisá al candidato que la llamada se graba y pedile su OK.
 
@@ -28,7 +30,8 @@ No automatices LinkedIn. Las invitaciones y los mensajes se mandan a mano, porqu
 | Problema | Qué revisar |
 | --- | --- |
 | No hay thank you ni feedback | Que Metaview haya grabado, con la cuenta correcta |
-| Ashby no muestra la entrevista | Que tu computadora esté prendida y con Chrome abierto |
+| Error de conexión con Ashby o SalesQL | Que la dirección esté permitida y la clave siga activa |
+| Aparece `dry_run` y no cambia nada | Falta `--apply`: es el modo de prueba |
 | Llegó un mail repetido | Que no haya dos agentes haciendo lo mismo |
 | Un candidato no se mueve de etapa | Que la secuencia esté vinculada al job |
 | Un conector dejó de andar | Reconectarlo en la configuración de Claude |

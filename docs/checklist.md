@@ -1,27 +1,31 @@
 # Checklist para empezar
 
-Hacela una sola vez. Al terminar vas a tener tu primer agente andando.
+## 1. Preparar
 
-## Antes de empezar
-
-- [ ] Elegí **una** búsqueda y avisale al equipo que la automatizás vos.
+- [ ] Elegí **una** rec y avisale al equipo que la automatizás vos.
 - [ ] Creá un documento privado con tus [variables](../config/variables.md).
 - [ ] Conectá en Claude tus cuentas de Google Calendar, Gmail, Ashby, Metaview y Slack.
-- [ ] Revisá que Metaview grabe con la misma cuenta con la que entrevistás.
-- [ ] Creá en Ashby un formulario de feedback con [estos campos](../plantillas/feedback.md).
+- [ ] Pedí la clave de API de Ashby y la de SalesQL, y guardalas como variables de entorno.
+- [ ] Permití los dominios `api.ashbyhq.com` y `api-public.salesql.com`.
+- [ ] En Ashby, creá la source "Claude" si no existe, una secuencia vinculada a la rec y un formulario de feedback con [estos campos](../plantillas/feedback.md).
+- [ ] Revisá que Metaview entre a las llamadas del calendario con el que se entrevista.
+- [ ] Si entrevista otra persona, pedile que te [comparta su calendario](../workflow/03-agenda.md#si-las-entrevistas-las-hace-otra-persona).
 
-## Tu primer agente: recordatorios
+## 2. Probar sin riesgo
 
-- [ ] Abrí el [agente 04](../agentes/04-recordatorios.md) y copiá el prompt.
-- [ ] Reemplazá lo que está entre `{{llaves}}` con tus datos.
-- [ ] Agregá al final la línea de TRIAL MODE que está en la [portada](../README.md#en-qué-orden-activarlos).
-- [ ] Pedile a Claude: "Creá una tarea programada con este prompt, cada hora, todos los días".
-- [ ] Agendá una entrevista de prueba con una compañera, que tiene que estar cargada como candidata en Ashby.
-- [ ] Mirá el borrador: nombre, horario, zona horaria y link.
-- [ ] Si está bien, borrá la línea de TRIAL MODE.
+- [ ] Agregá esta línea al final de cada prompt:
 
-## Antes de pasar a la etapa siguiente
+```text
+TRIAL MODE: never use --apply. Do not send, archive or change anything. Show me what you would have done.
+```
 
-- [ ] Funcionó varios días sin errores.
-- [ ] Nadie recibió un mail repetido.
-- [ ] Sabés cómo pausarlo: pedile a Claude "pausá esta tarea programada".
+- [ ] Cargá en Ashby a una compañera como candidata de prueba y pasala por los seis pasos.
+- [ ] Confirmá que, al registrar su entrevista por API, **no le llegue ningún aviso** de Ashby.
+- [ ] Confirmá que Credited To y Source hayan quedado bien.
+
+## 3. Activar
+
+- [ ] Creá una tarea programada por paso, con el horario de la [portada](../README.md#las-tareas).
+- [ ] Borrá la línea de TRIAL MODE de a un paso por vez.
+- [ ] Pasá al siguiente cuando el anterior haya funcionado varios días.
+- [ ] Para frenar algo, pedile a Claude: "pausá esta tarea programada".
