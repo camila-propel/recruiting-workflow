@@ -78,8 +78,11 @@ def cmd_list(args):
         "archive-reasons": "archiveReason.list",
         "templates": "sequenceTemplate.list",
         "forms": "feedbackFormDefinition.list",
+        "interviews": "interview.list",
     }
-    for item in list_all(endpoints[args.what]):
+    # Las entrevistas propias de cada búsqueda solo vienen si se piden.
+    body = {"includeNonSharedInterviews": True} if args.what == "interviews" else None
+    for item in list_all(endpoints[args.what], body):
         label = item.get("title") or item.get("text") or item.get("name") or item.get("email")
         if args.what == "users":
             label = f"{item.get('firstName', '')} {item.get('lastName', '')} <{item.get('email', '')}>"
@@ -89,6 +92,12 @@ def cmd_list(args):
 def cmd_stages(args):
     for stage in list_all("interviewStage.list", {"interviewPlanId": args.interview_plan_id}):
         print(f"{stage.get('id')}\t{stage.get('type')}\t{stage.get('title')}")
+
+
+def cmd_schedules(args):
+    """Entrevistas registradas de una aplicación, con su ID para cancelarlas."""
+    print(json.dumps(list_all("interviewSchedule.list", {"applicationId": args.application_id}),
+                     ensure_ascii=False, indent=2))
 
 
 def cmd_info(args):
@@ -213,9 +222,11 @@ def build_parser():
             sub.add_argument(name, required=True)
 
     sub = add("list", cmd_list, "listar IDs", writes=False)
-    sub.add_argument("what", choices=["jobs", "sources", "users", "archive-reasons", "templates", "forms"])
+    sub.add_argument("what", choices=["jobs", "sources", "users", "archive-reasons", "templates", "forms", "interviews"])
     sub = add("stages", cmd_stages, "listar las etapas de un plan", writes=False)
     required(sub, "--interview-plan-id")
+    sub = add("schedules", cmd_schedules, "ver las entrevistas de una aplicación", writes=False)
+    required(sub, "--application-id")
     sub = add("info", cmd_info, "ver un registro", writes=False)
     sub.add_argument("what", choices=["application", "sequence", "form"])
     sub.add_argument("id")
