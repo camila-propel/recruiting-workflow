@@ -72,6 +72,15 @@ class AshbyTests(unittest.TestCase):
             with self.assertRaises(ashby.AshbyError):
                 ashby.call("job.list")
 
+    def test_key_is_only_sent_when_set_locally(self):
+        for env, expected in (({}, False), ({"ASHBY_API_KEY": "k"}, True)):
+            response = mock.MagicMock()
+            response.__enter__.return_value = io.BytesIO(b'{"success": true}')
+            with mock.patch.dict(os.environ, env, clear=True), \
+                    mock.patch("urllib.request.urlopen", return_value=response) as urlopen:
+                ashby.call("job.list")
+            self.assertIs(urlopen.call_args[0][0].has_header("Authorization"), expected)
+
 
 if __name__ == "__main__":
     unittest.main()
