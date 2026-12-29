@@ -23,7 +23,7 @@ First count, per job, how many this agent already added today (notes starting wi
 REQUIREMENTS: {{ROLE_REQUIREMENTS}}
 LOCATION: {{LOCATION}}
 
-SETUP: clone {{REPO_URL}} and use scripts/ashby.py and scripts/salesql.py. They read the keys from ASHBY_API_KEY and SALESQL_API_KEY. Never print a key. Run each write first without --apply, check it, then repeat it with --apply.
+SETUP: clone {{REPO_URL}} and use scripts/ashby.py and scripts/salesql.py. The environment adds the API keys to each request on its own: never ask for a key, look for one or print one. If a call returns 401 or 403, stop and report it. Run each write first without --apply, check it, then repeat it with --apply.
 
 1. FIND people on the public web: team pages, personal sites, GitHub, talks, papers, press. Open the sources and confirm they are about the same person and the role is recent. Never open or automate LinkedIn. A LinkedIn URL shown in a normal search result may be recorded.
 2. SCORE 0 to 10 for that job: must-have skills 50%, scope 20%, location 15%, industry 15%. A missing must-have caps the score at 6. Only 8 or higher is added. Never lower the bar to reach the number: report how many are missing and why. Judge only professional facts. Never use or infer age, gender, ethnicity, nationality, religion, health or family status.
