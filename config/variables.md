@@ -38,11 +38,22 @@ Copiá esta tabla a un documento **privado**, completala ahí y usala para reemp
 
 ## Claves de API
 
-Van como variables de entorno donde corren las tareas. Nunca en un prompt, en un chat ni en este repo.
+Se guardan como **Network secrets** de un entorno de Claude. Claude puede usar la clave, pero no aparece en sus variables ni en el prompt. Nunca la pegues en un chat ni en este repo.
 
-| Variable de entorno | De dónde sale | Permisos |
+1. Entrá a [tus tareas programadas](https://claude.ai/code/routines) y abrí **New**, **Set up manually**.
+2. En **Cloud environment**, elegí **Add cloud environment**. Ponele un nombre, por ejemplo "Recruiting API", y guardalo.
+3. Volvé a abrir el entorno con el ícono de configuración, entrá a **Network secrets** y agregá estas dos claves:
+
+| Sitio | Tipo de clave | Qué poner |
 | --- | --- | --- |
-| `ASHBY_API_KEY` | La crea quien administra Ashby | Escritura en Candidates, Interviews y Sourcing. Lectura en Jobs, Organization y Hiring Process |
-| `SALESQL_API_KEY` | SalesQL, Settings, API Access | Hace falta un plan pago |
+| `api.ashbyhq.com` | Usuario y contraseña (Basic) | La clave como usuario y la contraseña vacía |
+| `api-public.salesql.com` | Bearer | La clave como valor |
 
-Las tareas también tienen que poder conectarse a `api.ashbyhq.com` y `api-public.salesql.com`. En Claude, los dominios permitidos se agregan en Settings, Capabilities.
+Al guardar la clave de un sitio, las tareas de ese entorno ya pueden conectarse a él. No hace falta habilitarlo aparte.
+
+| Clave | De dónde sale | Permisos |
+| --- | --- | --- |
+| Ashby | Admin, Integrations, API Credentials | Lectura y escritura en Candidates, Interviews y Sourcing. Solo lectura en Jobs, Organization, Hiring Process Metadata y Feedback Form Definitions |
+| SalesQL | Settings, API Access | Hace falta un plan pago |
+
+Cada persona usa su propia clave de Ashby, así se puede dar de baja una sin frenar a las demás.
