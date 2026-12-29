@@ -23,7 +23,12 @@ class AshbyError(Exception):
 
 def call(endpoint, body=None):
     key = os.environ.get("ASHBY_API_KEY")
-    headers = {"Content-Type": "application/json", "Accept": "application/json; version=1"}
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json; version=1",
+        # Sin este dato, Ashby bloquea los pedidos hechos con Python.
+        "User-Agent": "propel-recruiting-workflow/1.0",
+    }
     if key:
         headers["Authorization"] = "Basic " + base64.b64encode((key + ":").encode()).decode()
     request = urllib.request.Request(

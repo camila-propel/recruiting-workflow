@@ -22,7 +22,7 @@ class SalesQLError(Exception):
 
 def get(path, params=None):
     key = os.environ.get("SALESQL_API_KEY")
-    headers = {"Accept": "application/json"}
+    headers = {"Accept": "application/json", "User-Agent": "propel-recruiting-workflow/1.0"}
     if key:
         headers["Authorization"] = "Bearer " + key
     url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")
