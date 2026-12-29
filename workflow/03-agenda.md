@@ -16,8 +16,8 @@ SETUP: clone {{REPO_URL}} and use scripts/ashby.py. The environment adds the API
 1. READ these Google Calendars, from 3 days ago to 30 days ahead: {{BOOKING_CALENDARS}}. Also read the Calendly notifications in this recruiter's Gmail. Candidates may book with a colleague who shared her calendar. In a shared calendar use only the name, email, date and time of candidate bookings: never read out, store or report anything else in it, and never change it. Keep bookings with an external guest. Skip cancelled or declined events, placeholders, clients, partners and internal meetings.
 2. MATCH each booking to one Ashby candidate in the jobs in scope, by email, or by full name plus the role. If Ashby has no email for that person, add the one from the booking as a note. If there is any doubt, do nothing and report it.
 3. MOVE: if the application is in an outreach stage, move it to "Recruiter Screen". Never move anyone backwards, from a later stage or out of Archived.
-4. RECORD the interview with "schedule": exact start and end with time zone, and the owner of the calendar where it was booked as interviewer. First check that Ashby does not have it already.
-5. CHANGES: if the booking moved, cancel the old record and create the new one. If it was cancelled, cancel the record and leave the candidate in the same stage.
+4. RECORD the upcoming interview with "schedule": exact start and end with time zone, the owner of the calendar where it was booked as interviewer, and as --interview-id the Recruiter Screen of that same role, taken from "list interviews", so the right feedback form opens. First run "schedules" for that application and check that Ashby does not have it already.
+5. CHANGES: if the booking moved, cancel the old record and create the new one. If it was cancelled, cancel the record and leave the candidate in the same stage. If Ashby refuses to cancel a record that was made by hand, change nothing and report it.
 6. CHECK in Ashby the stage, date and time of each change.
 7. REPORT only what was moved or needs attention. If nothing changed, finish silently.
 
@@ -34,6 +34,8 @@ A veces una recruiter busca y otra entrevista. En ese caso, los candidatos agend
 
 No compartan la contraseña ni la clave de Calendly: con el calendario alcanza.
 
-## Probalo primero con una compañera
+## Avisos al candidato
 
-La documentación de Ashby no aclara si registrar una entrevista por API le manda un aviso al candidato. Antes de usarlo con candidatos reales, probalo con una persona del equipo y confirmá que no le llegue nada.
+En nuestra prueba del 29 de diciembre de 2026, registrar y cancelar una entrevista por API **no le mandó ningún mail al candidato**. A la entrevistadora sí le llega un aviso de Ashby cuando se cancela.
+
+Cada cuenta de Ashby puede tener otra configuración. Antes de usarlo con candidatos reales, probalo con una persona del equipo y confirmá que no le llegue nada.
