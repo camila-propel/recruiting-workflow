@@ -13,6 +13,8 @@
 | 2 o "no" | 2 - No |
 | 1 o "strong no" | 1 - Strong No |
 
+**Si tu respuesta es no:** el agente carga el feedback, pero no archiva. Archivá vos al candidato en Ashby con el motivo que corresponda. Unas 2 horas después, el [agente 07](07-aplicantes-y-rechazos.md) manda el rechazo.
+
 ## Prompt
 
 ```text
@@ -23,7 +25,7 @@ RULES
 - Never archive, change a stage, email anyone, delete anything or enter a password.
 
 STEPS
-1. Read the last 14 days of the self-DM. Keep the interviews with a decision and without "Feedback submitted" in the thread. If there are none, finish silently.
+1. Read the last 14 days of the self-DM. Keep the interviews whose thread has a reply titled "FEEDBACK FOR ASHBY", a decision, and no "Feedback submitted" yet. If there are none, finish silently.
 2. Open the candidate in Ashby and check that feedback for this interview does not exist yet.
 3. Open the feedback form of that interview. Check the candidate and the role on screen.
 4. Fill in each field with its matching block and select the recommendation. If a field already has text written by the recruiter, keep it.
