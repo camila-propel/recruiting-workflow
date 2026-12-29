@@ -3,7 +3,7 @@
 ## Privacidad
 
 - Cada persona conecta **sus propias cuentas**. No se comparten contraseñas ni claves.
-- Las claves de API van en variables de entorno. Nunca en el repo, en un prompt ni en un chat.
+- Las claves de API van en [Network secrets](../config/variables.md#claves-de-api). Nunca en el repo, en un prompt ni en un chat.
 - Si alguien comparte su calendario, se usan solo los datos de los candidatos que agendaron.
 - Los datos de clientes y candidatos viven en Ashby, Metaview y Gmail. Nunca en este repo.
 - Avisá al candidato que la llamada se graba y pedile su OK.
