@@ -1,100 +1,77 @@
 # Recruiting workflow automatizado
 
-Plantilla para armar un proceso de recruiting con agentes de IA que hacen lo repetitivo. Las decisiones las sigue tomando una persona.
+Desde buscar candidatos hasta cargar la scorecard, con agentes de Claude que corren solos cada hora. Todo por API, sin depender de que haya una computadora prendida.
 
-Conecta **Ashby** (ATS), **Calendly**, **Google Calendar**, **Metaview** (transcripciones), **Gmail** y **Slack** con **Claude**, usando tareas programadas.
+Conecta **Ashby**, **SalesQL**, **Calendly**, **Google Calendar**, **Metaview**, **Gmail** y **Slack**.
 
 **¿Primera vez acá?** Andá directo a la [checklist para empezar](docs/checklist.md).
 
-## El recorrido de un candidato
+## El recorrido
 
 ```mermaid
 flowchart TD
-    A[Sourcing] --> B{Tu OK}
-    B --> C[Campaña personalizada]
-    C --> D{"¿Responde?"}
-    D -- No --> E[Se archiva a los 7 días]
-    D -- Sí --> F[Reserva por Calendly]
-    F --> G[Queda cargado en Ashby]
-    G --> H[Recordatorios]
-    H --> I[Entrevista]
-    I --> J[Thank you y feedback]
-    J --> K{Tu puntaje}
-    K -- Avanza --> L[Scorecard al cliente]
-    K -- No avanza --> M[Lo archivás y sale el rechazo]
+    A["1. Sourcing: 10 perfiles por rec"] --> B["2. Campaña personalizada"]
+    B --> C{"¿Das el OK?"}
+    C -- Sí --> D["Se envía"]
+    D --> E{"3 y 4. ¿Qué responde?"}
+    E -- Agenda --> F["Recruiter Screen"]
+    E -- Pregunta --> G["Borrador con respuestas"]
+    E -- Duda --> H["Borrador para convencerlo"]
+    E -- No le interesa --> I["Archivado con motivo"]
+    G -- Lo aprobás --> E
+    H -- Lo aprobás --> E
+    F --> J["Entrevista con Metaview"]
+    J --> K["5. Scorecard y thank you"]
+    K --> L{"Ponés el puntaje"}
+    L --> M["6. Scorecard en Ashby"]
 ```
 
-| Paso | Qué pasa | Quién lo hace |
-| --- | --- | --- |
-| 1. Sourcing | Busca candidatos, los puntúa y prepara campañas personalizadas | [Agente 01](agentes/01-sourcing.md), sale con tu OK |
-| 2. Respuestas | Clasifica cada respuesta y contesta o deja un borrador | [Agente 02](agentes/02-respuestas.md) |
-| 3. Agenda | Copia a Ashby lo que se reservó por Calendly | [Agente 03](agentes/03-calendly-a-ashby.md) |
-| 4. Recordatorios | Avisa al candidato el mismo día de la entrevista | [Agente 04](agentes/04-recordatorios.md) |
-| 5. Entrevista | La hacés vos, con Metaview grabando | Vos |
-| 6. Después de la entrevista | Thank you, feedback y sugerencia de avanzar o no | [Agente 05](agentes/05-post-entrevista.md) |
-| 7. Decisión | Ponés el puntaje | Vos |
-| 8. Carga | Pasa el feedback al formulario de Ashby | [Agente 06](agentes/06-feedback-en-ashby.md) |
-| 9. Cierre | Si no avanza, lo archivás vos. Después sale el mail de rechazo | [Agente 07](agentes/07-aplicantes-y-rechazos.md) |
-| 10. Limpieza | Archiva a quien nunca respondió | [Agente 08](agentes/08-archivar-sin-respuesta.md) |
+## Las tareas
 
-## Qué necesitás
-
-- Una cuenta de Claude que permita tareas programadas y conectores.
-- Los conectores de Ashby, Google Calendar, Gmail, Metaview y Slack, cada uno con **tu propia cuenta**.
-- La extensión Claude in Chrome, para los agentes 01, 03 y 06. Tu computadora tiene que estar prendida y con Chrome abierto cuando corren.
-
-## Cómo armarlo
-
-1. Completá tus datos siguiendo [config/variables.md](config/variables.md). Guardalos en un documento privado, nunca en este repo.
-2. Abrí el archivo del agente y copiá el bloque del prompt.
-3. Reemplazá todo lo que está entre `{{llaves dobles}}` con tus datos.
-4. Pegalo en Claude y pedile: "Creá una tarea programada con este prompt y este horario".
-5. Probalo primero en **una sola búsqueda** y en modo borrador. Mirá los resultados varios días.
-6. Cuando confíes en lo que hace, dale permiso para enviar solo.
-
-## En qué orden activarlos
-
-No los prendas todos juntos. Pasá a la etapa siguiente cuando la anterior funcione bien.
-
-| Etapa | Agentes | Horario sugerido | Cómo empieza |
+| Paso | Qué hace | Cuándo corre | Qué decidís vos |
 | --- | --- | --- | --- |
-| 1. Entrevistas | 04 Recordatorios | Cada hora, minuto 02 | Primera vez en borrador, después solo |
-| | 03 Calendly a Ashby | Cada 2 horas, minuto 24 | Solo registra |
-| 2. Feedback | 05 Post entrevista | Cada hora, minuto 10 | Thank you en borrador |
-| | 06 Feedback en Ashby | Cada hora, minuto 48 | Espera tu puntaje |
-| 3. Bandeja | 07 Aplicantes y rechazos | Cada hora, minuto 47 | En borrador |
-| | 02 Respuestas | Cada hora, minuto 33 | En borrador |
-| 4. Pipeline | 08 Archivar | 1 vez por día, 19:11 | Primero te muestra la lista |
-| | 01 Sourcing | Lunes a viernes, 9:09 | Siempre con tu OK |
+| [1. Sourcing](workflow/01-sourcing.md) | Busca 10 perfiles o más por rec, consigue el mail en SalesQL y los carga | Cada hora, minuto 05 | |
+| [2. Campañas](workflow/02-campanas.md) | Prepara y envía campañas personalizadas | Cada hora, minuto 20 | El OK para enviar |
+| [3. Agenda](workflow/03-agenda.md) | Lee Calendly y el calendario, y pasa a Recruiter Screen | Cada hora, minuto 30 | |
+| [4. Respuestas](workflow/04-respuestas.md) | Clasifica, deja borradores o archiva con motivo | Cada hora, minuto 40 | Qué borradores se mandan |
+| [5. Post entrevista](workflow/05-post-entrevista.md) | Arma la scorecard y manda el thank you | Cada hora, minuto 50 | El puntaje |
+| [6. Scorecard en Ashby](workflow/06-scorecard-en-ashby.md) | Carga la scorecard con tu puntaje | Cada hora, minuto 58 | |
 
-Los minutos son distintos para que no se pisen entre ellos.
+Todas son tareas programadas y recurrentes, de lunes a viernes en horario laboral. Los minutos son distintos para que no se pisen.
 
-Para que un agente arranque en borrador, agregá esta línea al final del prompt:
-
-```text
-TRIAL MODE: do not send, archive or change anything. Create drafts and show me what you would have done.
-```
-
-Cuando confíes en lo que hace, borrá esa línea.
+**Extras, cuando lo anterior ya funcione:** [recordatorios de entrevista](extras/recordatorios.md), [mails a aplicantes y rechazados](extras/aplicantes-y-rechazos.md) y [archivar a quien nunca respondió](extras/archivar-sin-respuesta.md).
 
 ## Reglas de oro
 
-1. Lo repetitivo va solo. Las campañas, los puntajes y todo lo que va al cliente pasan por una persona.
-2. Un porcentaje de match nunca es una decisión.
-3. A un rechazado nunca se le explica el motivo por mail.
-4. Cada recruiter manda desde su propia casilla.
-5. Antes de cada envío, el agente revisa que no se haya mandado ya.
-6. Si el agente no está seguro, no manda: deja un borrador y avisa.
-7. Una búsqueda, una sola persona a cargo de sus agentes. Si dos corren el mismo, el candidato recibe todo repetido.
+1. **Atribución:** todo candidato de sourcing lleva en Credited To a la recruiter dueña y en Source, "Claude".
+2. **Mails:** siempre se buscan en SalesQL. Solo personales y verificados.
+3. **Campañas:** ninguna sale sin tu OK.
+4. **Preguntas y dudas:** siempre quedan en borrador.
+5. **Archivo:** siempre con un motivo que ya existe. Si ninguno encaja, Other con una nota.
+6. **Puntaje:** lo pone una persona. El porcentaje de match es solo una sugerencia.
+7. **Rechazos:** nunca se explica el motivo por mail.
+8. **Una rec, una sola persona a cargo de sus agentes.** Si dos corren lo mismo, el candidato recibe todo repetido.
 
-Más detalle en [docs/buenas-practicas.md](docs/buenas-practicas.md).
+## Cómo armarlo
 
-## Plantillas
+1. Completá tus [variables](config/variables.md) en un documento privado.
+2. Abrí cada paso, copiá el prompt y reemplazá lo que está entre `{{llaves}}`.
+3. Pedile a Claude: "Creá una tarea programada con este prompt y este horario".
+4. Probá primero en modo TRIAL, como explica la [checklist](docs/checklist.md).
 
-- [Mails](plantillas/mails.md)
-- [Scorecard para el cliente](plantillas/scorecard.md)
-- [Feedback de entrevista](plantillas/feedback.md)
+## Qué hay en el repo
+
+| Carpeta | Contenido |
+| --- | --- |
+| `workflow/` | Los seis pasos, en orden |
+| `extras/` | Tres agentes opcionales |
+| `scripts/` | La conexión con las API de Ashby y SalesQL |
+| `plantillas/` | [Mails](plantillas/mails.md), [scorecard para el cliente](plantillas/scorecard.md) y [formulario de feedback](plantillas/feedback.md) |
+| `docs/` | [Checklist](docs/checklist.md) y [buenas prácticas](docs/buenas-practicas.md) |
+| `tests/` | Pruebas de los scripts, sin conexión |
+
+Los scripts solo muestran lo que harían hasta que se les agrega `--apply`.
 
 ## Este repo es público
 
-No subas nombres de clientes ni de candidatos, CVs, transcripciones, salarios, mails, teléfonos, links privados, IDs ni contraseñas.
+No subas nombres de clientes ni de candidatos, CVs, transcripciones, salarios, mails, teléfonos, links privados, IDs, claves ni contraseñas.
