@@ -64,6 +64,17 @@ class AshbyTests(unittest.TestCase):
                                  "--score", "3", "--apply"])
         self.assertIn({"path": "rec", "value": "3"}, calls[0][1]["feedbackForm"]["fieldSubmissions"])
 
+    def test_job_specific_interviews_are_listed(self):
+        with mock.patch.object(ashby, "list_all", return_value=[]) as list_all:
+            ashby.main(["list", "interviews"])
+        list_all.assert_called_once_with("interview.list", {"includeNonSharedInterviews": True})
+
+    def test_schedules_are_limited_to_one_application(self):
+        with mock.patch.object(ashby, "list_all", return_value=[]) as list_all, \
+                contextlib.redirect_stdout(io.StringIO()):
+            ashby.main(["schedules", "--application-id", "a"])
+        list_all.assert_called_once_with("interviewSchedule.list", {"applicationId": "a"})
+
     def test_success_false_is_an_error(self):
         response = mock.MagicMock()
         response.__enter__.return_value = io.BytesIO(b'{"success": false, "errors": ["x"]}')
