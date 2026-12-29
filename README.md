@@ -4,7 +4,25 @@ Plantilla para armar un proceso de recruiting con agentes de IA que hacen lo rep
 
 Conecta **Ashby** (ATS), **Calendly**, **Google Calendar**, **Metaview** (transcripciones), **Gmail** y **Slack** con **Claude**, usando tareas programadas.
 
+**¿Primera vez acá?** Andá directo a la [checklist para empezar](docs/checklist.md).
+
 ## El recorrido de un candidato
+
+```mermaid
+flowchart TD
+    A[Sourcing] --> B{Tu OK}
+    B --> C[Campaña personalizada]
+    C --> D{"¿Responde?"}
+    D -- No --> E[Se archiva a los 7 días]
+    D -- Sí --> F[Reserva por Calendly]
+    F --> G[Queda cargado en Ashby]
+    G --> H[Recordatorios]
+    H --> I[Entrevista]
+    I --> J[Thank you y feedback]
+    J --> K{Tu puntaje}
+    K -- Avanza --> L[Scorecard al cliente]
+    K -- No avanza --> M[Lo archivás y sale el rechazo]
+```
 
 | Paso | Qué pasa | Quién lo hace |
 | --- | --- | --- |
@@ -16,7 +34,7 @@ Conecta **Ashby** (ATS), **Calendly**, **Google Calendar**, **Metaview** (transc
 | 6. Después de la entrevista | Thank you, feedback y sugerencia de avanzar o no | [Agente 05](agentes/05-post-entrevista.md) |
 | 7. Decisión | Ponés el puntaje | Vos |
 | 8. Carga | Pasa el feedback al formulario de Ashby | [Agente 06](agentes/06-feedback-en-ashby.md) |
-| 9. Cierre | Mails a quienes aplican y a los rechazados | [Agente 07](agentes/07-aplicantes-y-rechazos.md) |
+| 9. Cierre | Si no avanza, lo archivás vos. Después sale el mail de rechazo | [Agente 07](agentes/07-aplicantes-y-rechazos.md) |
 | 10. Limpieza | Archiva a quien nunca respondió | [Agente 08](agentes/08-archivar-sin-respuesta.md) |
 
 ## Qué necesitás
@@ -34,7 +52,30 @@ Conecta **Ashby** (ATS), **Calendly**, **Google Calendar**, **Metaview** (transc
 5. Probalo primero en **una sola búsqueda** y en modo borrador. Mirá los resultados varios días.
 6. Cuando confíes en lo que hace, dale permiso para enviar solo.
 
-**Orden recomendado:** 04, 03, 05, 06, 07, 02, 08 y 01. Empezás por lo más simple y dejás el sourcing para el final.
+## En qué orden activarlos
+
+No los prendas todos juntos. Pasá a la etapa siguiente cuando la anterior funcione bien.
+
+| Etapa | Agentes | Horario sugerido | Cómo empieza |
+| --- | --- | --- | --- |
+| 1. Entrevistas | 04 Recordatorios | Cada hora, minuto 02 | Primera vez en borrador, después solo |
+| | 03 Calendly a Ashby | Cada 2 horas, minuto 24 | Solo registra |
+| 2. Feedback | 05 Post entrevista | Cada hora, minuto 10 | Thank you en borrador |
+| | 06 Feedback en Ashby | Cada hora, minuto 48 | Espera tu puntaje |
+| 3. Bandeja | 07 Aplicantes y rechazos | Cada hora, minuto 47 | En borrador |
+| | 02 Respuestas | Cada hora, minuto 33 | En borrador |
+| 4. Pipeline | 08 Archivar | 1 vez por día, 19:11 | Primero te muestra la lista |
+| | 01 Sourcing | Lunes a viernes, 9:09 | Siempre con tu OK |
+
+Los minutos son distintos para que no se pisen entre ellos.
+
+Para que un agente arranque en borrador, agregá esta línea al final del prompt:
+
+```text
+TRIAL MODE: do not send, archive or change anything. Create drafts and show me what you would have done.
+```
+
+Cuando confíes en lo que hace, borrá esa línea.
 
 ## Reglas de oro
 
@@ -44,6 +85,7 @@ Conecta **Ashby** (ATS), **Calendly**, **Google Calendar**, **Metaview** (transc
 4. Cada recruiter manda desde su propia casilla.
 5. Antes de cada envío, el agente revisa que no se haya mandado ya.
 6. Si el agente no está seguro, no manda: deja un borrador y avisa.
+7. Una búsqueda, una sola persona a cargo de sus agentes. Si dos corren el mismo, el candidato recibe todo repetido.
 
 Más detalle en [docs/buenas-practicas.md](docs/buenas-practicas.md).
 
